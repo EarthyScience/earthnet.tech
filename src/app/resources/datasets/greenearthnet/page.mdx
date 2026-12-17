@@ -13,6 +13,8 @@
 
 It contains the same locations of minicubes that were present in EarthNet2021.
 
+**GreenEarthNet is the EarthNet dataset we recommend for new work.** Besides the splits used in the CVPR 2024 paper, it also includes the EarthNet2021-style test sets (`iid`, `ood`, `extreme`, `seasonal`) in the GreenEarthNet format, for comparison with EarthNet2021 results.
+
 > **_NOTE:_**  In the paper the dataset is called **GreenEarthNet**, but in the codebase you will also find the following acronyms that were used during development: `earthnet2021x`, `en21x`.
 
 ## One Minicube
@@ -107,15 +109,19 @@ data_dir
 |     └── ...
 ├── ood-s_chopped   # ood-s test set
 |     └── ...
-└── ood-st_chopped  # ood-st test set
+├── ood-st_chopped  # ood-st test set
 |     └── ...
+├── iid_chopped     # iid test set
+|     └── ...
+└── iid, ood, extreme, seasonal  # EarthNet2021-style test sets (not in the CVPR 2024 paper)
+      └── ...
 
 ```
 
 
 ## Downloading GreenEarthNet
 
-GreenEarthNet is hosted on the MinIO server (similar to Amazon S3 storage) of the Max-Planck-Institute for Biogeochemistry.
+GreenEarthNet is hosted on Hugging Face: [earthnet2021/greenearthnet](https://huggingface.co/datasets/earthnet2021/greenearthnet) (about 280 GB in total).
 
 You may download it using the **EarthNet Toolkit**.
 
@@ -132,7 +138,9 @@ import earthnet as entk
 entk.download(dataset = "greenearthnet", split = "train", save_directory = "data_dir")
 ```
 
-Where `data_dir` is the directory where GreenEarthNet shall be saved and `split` is `"all"`or a subset of `["train","val_chopped","ood-t_chopped","ood-s_chopped","ood-st_chopped"]`.
+Where `data_dir` is the directory where GreenEarthNet shall be saved and `split` is `"all"` or one of `["train","val_chopped","iid_chopped","ood-t_chopped","ood-s_chopped","ood-st_chopped"]`, or one of the EarthNet2021-style test sets `["iid","ood","extreme","seasonal"]`. This needs `earthnet` version 0.4.0 or later.
+
+You can also download directly from Hugging Face, e.g. `hf download earthnet2021/greenearthnet --repo-type dataset --include "val_chopped/*" --local-dir data_dir/greenearthnet`.
 
 
 ## Scoring your predictions
